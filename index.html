@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and decode Indian CIN and LLPIN formats in bulk.">
+  <title>CIN & LLPIN Checker | Filesure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Filesure home"><span class="brand-mark">F</span><span>filesure<span class="brand-dot">.</span></span></a>
+    <span class="tool-label">CORPORATE IDENTIFIER TOOLS</span>
+    <a class="top-link" href="https://www.mca.gov.in/" target="_blank" rel="noreferrer">MCA portal ↗</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FREE VALIDATION TOOL</div>
+      <h1>Know what your <span>company ID</span> means.</h1>
+      <p class="subtitle">Decode Indian Corporate Identity Numbers (CIN) and LLP Identification Numbers (LLPIN) in seconds. Check multiple identifiers at once.</p>
+    </section>
+
+    <section class="workspace" aria-label="Identifier checker">
+      <div class="input-panel">
+        <div class="panel-heading">
+          <div><h2>Enter your identifiers</h2><p>Paste one CIN or LLPIN per line.</p></div>
+          <button id="loadSample" class="text-button" type="button">Try sample data ↗</button>
+        </div>
+        <label class="sr-only" for="identifiers">CIN and LLPIN values</label>
+        <textarea id="identifiers" spellcheck="false" placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U74900DL2015PTC282029" maxlength="200000"></textarea>
+        <div class="input-footer">
+          <span id="lineCount">0 entries</span>
+          <span>Up to 5,000 lines · No data is uploaded</span>
+        </div>
+        <div class="actions">
+          <button id="checkButton" class="primary-button" type="button"><span>Check identifiers</span><span aria-hidden="true">→</span></button>
+          <button id="clearButton" class="secondary-button" type="button">Clear</button>
+        </div>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item"><span class="trust-icon">✓</span><span><strong>Bulk checking</strong><small>Process multiple IDs</small></span></div>
+        <div class="trust-item"><span class="trust-icon">⌁</span><span><strong>Instant results</strong><small>Runs in your browser</small></span></div>
+        <div class="trust-item"><span class="trust-icon">▤</span><span><strong>CSV export</strong><small>Keep a results copy</small></span></div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section" hidden>
+      <div class="results-heading">
+        <div><div class="eyebrow">YOUR REPORT</div><h2>Validation results</h2><p id="resultsDescription">Review each identifier below.</p></div>
+        <button id="exportButton" class="secondary-button export-button" type="button">↓ Export CSV</button>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card"><span>Total checked</span><strong id="totalCount">0</strong></article>
+        <article class="summary-card"><span>Format valid</span><strong id="validCount" class="good">0</strong></article>
+        <article class="summary-card"><span>Invalid</span><strong id="invalidCount" class="bad">0</strong></article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>IDENTIFIER</th><th>STATUS</th><th>TYPE</th><th>LISTING</th><th>STATE</th><th>YEAR</th><th>COMPANY TYPE</th><th>DETAIL / ISSUE</th></tr></thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <p class="disclaimer">Format validation only. A valid format does not confirm that an entity is registered, active, or that the decoded details match current MCA records. Verify legal and current details using the official MCA portal.</p>
+    </section>
+
+    <section class="how-section">
+      <div class="eyebrow">UNDERSTANDING THE FORMAT</div>
+      <h2>Two identifiers. Different structures.</h2>
+      <div class="format-grid">
+        <article class="format-card">
+          <div class="format-top"><span class="format-tag">COMPANY</span><span class="format-length">21 CHARACTERS</span></div>
+          <h3>Corporate Identity Number</h3>
+          <code class="cin-example">U<span>74900</span><b>DL</b><i>2015</i><em>PTC</em><small>282029</small></code>
+          <p>Listing status · Industry · State · Year · Company type · ROC number</p>
+        </article>
+        <article class="format-card">
+          <div class="format-top"><span class="format-tag llp-tag">LLP</span><span class="format-length">8 CHARACTERS</span></div>
+          <h3>LLP Identification Number</h3>
+          <code class="llp-example">AAA<span>-</span>1234</code>
+          <p>Three letters, a hyphen and four digits. The code does not encode state, year or listing status.</p>
+        </article>
+      </div>
+    </section>
+    <footer><span>© <span id="yearNow"></span> Filesure · CIN & LLPIN Checker</span><span>Built for clearer corporate data checks.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
